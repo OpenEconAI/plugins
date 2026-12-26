@@ -245,12 +245,13 @@ plugin of the same skill in that client.
 ### Econ Review
 
 ```text
-Install or update Econ Review as a standalone skill for this client. Read and
-follow the complete instructions at
-https://github.com/hanlulong/econ-paper-review-skill/blob/main/INSTALL.md.
-Handle installation, same-client migration, and verification yourself; keep
-exactly one active copy for this client, do not change the other client, and do
-not ask me to run commands. Report completion or the one genuine blocker.
+Install or update Econ Review as a standalone skill for this client. Clone
+https://github.com/hanlulong/econ-paper-review-skill to a temporary folder, read
+INSTALL.md in that copy from start to finish, and follow its agent installation
+contract. Do not work from a summary of the web page. Handle installation,
+same-client migration, and verification yourself; keep exactly one active copy
+for this client, do not change the other client, and do not ask me to run
+commands. Report completion or the one genuine blocker.
 ```
 
 ### Econ Write
@@ -337,11 +338,11 @@ The [changelog](CHANGELOG.md) lists the pins in every catalog release. To stay
 on one catalog release, add the marketplace at its tag:
 
 ```text
-/plugin marketplace add OpenEconAI/plugins#v0.1.8
+/plugin marketplace add OpenEconAI/plugins#v0.1.9
 ```
 
 ```bash
-codex plugin marketplace add OpenEconAI/plugins --ref v0.1.8
+codex plugin marketplace add OpenEconAI/plugins --ref v0.1.9
 ```
 
 If you already added `openeconai` without a tag, both clients refuse to add it
