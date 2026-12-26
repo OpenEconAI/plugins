@@ -39,7 +39,7 @@ HELD_PLUGINS = {"econ-write"}
 EXPECTED_VERSIONS = {
     "econ-review": "0.3.3",
     "econ-write": "0.1.2",
-    "econ-slides": "0.4.0",
+    "econ-slides": "0.4.1",
     "matlab-plot-skill": "0.2.2",
 }
 
