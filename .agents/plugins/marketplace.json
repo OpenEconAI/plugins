@@ -10,8 +10,8 @@
         "source": "git-subdir",
         "url": "https://github.com/hanlulong/econ-paper-review-skill.git",
         "path": "econ-review",
-        "ref": "econ-review--v0.5.1",
-        "sha": "540be2856299064daf9d24a2fa01413c3b5497cc"
+        "ref": "econ-review--v0.5.2",
+        "sha": "6a9f89d698fe4682249fb71986eb6ec8f821b45a"
       },
       "policy": {
         "installation": "AVAILABLE",
