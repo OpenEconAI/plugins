@@ -33,7 +33,8 @@ installs and updates these plugins in Claude Code and Codex:
   setup never uploads a manuscript.
 - **Econ Write:** nothing else.
 - **Econ Slides:** a TeX distribution with XeLaTeX (MacTeX, TeX Live, or
-  MiKTeX) and Python 3.10 or newer with PyMuPDF; see its
+  MiKTeX) and Python 3.10 or newer. If the Python package PyMuPDF is missing,
+  the agent offers to install it; see its
   [README](https://github.com/hanlulong/econ-slides-skill#install).
 - **MATLAB Plot:** a local MATLAB R2021a or newer with `matlab` on your
   `PATH` (check with `matlab -batch "disp(version)"`); see its
@@ -123,15 +124,12 @@ The other plugins are ready once the client loads them and the tools under
 
 ### Use the skills
 
-Plugin skills are namespaced by plugin. The skills can also activate from an
-ordinary request, such as "review this paper in quick mode".
-
-| Plugin | Claude Code | Codex (type `$`, or `@` to pick the plugin or skill) |
-| --- | --- | --- |
-| Econ Review | `/econ-review:econ-review`, `/econ-review:econ-review-setup` | `$econ-review:econ-review`, `$econ-review:econ-review-setup` |
-| Econ Write | `/econ-write:econ-write` | `$econ-write:econ-write` |
-| Econ Slides | `/econ-slides:econ-slides` | `$econ-slides:econ-slides` |
-| MATLAB Plot | `/matlab-plot-skill:matlab-plot-skill` | `$matlab-plot-skill:matlab-plot-skill` |
+Ask in your own words, for example "review this paper in quick mode" or "turn
+this paper into a 20-minute talk"; no command is needed. To call a skill by name
+in Claude Code, type `/econ-review`, `/econ-write`, `/econ-slides`, or
+`/matlab-plot-skill`. In Codex, type `$` and pick it from the list. Your client
+may then show the name twice, as in `econ-slides:econ-slides`: it puts the
+plugin's name before the skill's. You never need to type that.
 
 ## Update
 
@@ -145,7 +143,7 @@ the commands under [Install](#install).
 
 Claude Code turns auto-update off by default for third-party marketplaces such
 as this one. To turn it on, run `/plugin`, open the **Marketplaces** tab,
-select **openeconai**, and choose **Enable auto-update**. To update now, select
+select **openeconai**, and turn on auto-update. To update now, select
 **Update marketplace** there instead: it updates every plugin you installed
 from this catalog. Or run these in your terminal:
 
@@ -159,15 +157,11 @@ claude plugin update matlab-plot-skill@openeconai
 
 Restart Claude Code, or run `/reload-plugins`, to load the updates.
 
-Codex, in your terminal (skip the lines for plugins you never installed,
-because `codex plugin add` also installs a plugin you don't have yet):
+Codex, in your terminal (this updates every plugin you installed from this
+catalog):
 
 ```bash
 codex plugin marketplace upgrade openeconai
-codex plugin add econ-review@openeconai
-codex plugin add econ-write@openeconai
-codex plugin add econ-slides@openeconai
-codex plugin add matlab-plot-skill@openeconai
 ```
 
 Then start a new Codex session to load the updates.
@@ -244,11 +238,6 @@ still works after the catalog is gone). Start a new session afterwards (in
 Claude Code, `/reload-plugins` also works).
 
 ## Standalone install
-
-Standalone copies of Econ Review, Econ Write, and MATLAB Plot keep the short
-skill names: `/econ-review`, `/econ-write`, and `/matlab-plot-skill` in Claude
-Code, `$econ-review`, `$econ-write`, and `$matlab-plot-skill` in Codex. A
-linked Econ Slides copy keeps `/econ-slides` in Claude Code.
 
 Paste a prompt into the client you want to set up. Your agent runs the steps
 itself; approve its permission prompts when asked. The Econ Review, Econ
