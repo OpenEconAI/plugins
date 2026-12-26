@@ -20,8 +20,8 @@ EXPECTED_SOURCES = {
         "source": "git-subdir",
         "url": "https://github.com/hanlulong/econ-paper-review-skill.git",
         "path": "econ-review",
-        "ref": "econ-review--v0.3.3",
-        "sha": "f606772b0fd5257883fb4d2ef0fbea4faff0e023",
+        "ref": "econ-review--v0.4.0",
+        "sha": "468bc5ccc299e53cd562b1de29f0b2cabb72c10e",
     },
     "econ-write": {
         "source": "url",
@@ -203,7 +203,7 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertIn(folder, one_method)
 
         self.assertIn(
-            "github.com/hanlulong/econ-paper-review-skill/blob/main/INSTALL.md",
+            "github.com/hanlulong/econ-paper-review-skill to a temporary folder, read INSTALL.md",
             standalone,
         )
         self.assertIn("github.com/hanlulong/econ-writing-skill/blob/main/INSTALL.md", standalone)
