@@ -20,8 +20,8 @@ EXPECTED_SOURCES = {
         "source": "git-subdir",
         "url": "https://github.com/hanlulong/econ-paper-review-skill.git",
         "path": "econ-review",
-        "ref": "econ-review--v0.4.0",
-        "sha": "468bc5ccc299e53cd562b1de29f0b2cabb72c10e",
+        "ref": "econ-review--v0.5.0",
+        "sha": "a16995976c7987a79cf17c8d426383e5d7129be7",
     },
     "econ-write": {
         "source": "url",
