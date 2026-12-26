@@ -10,8 +10,8 @@
         "source": "git-subdir",
         "url": "https://github.com/hanlulong/econ-paper-review-skill.git",
         "path": "econ-review",
-        "ref": "econ-review--v0.3.3",
-        "sha": "f606772b0fd5257883fb4d2ef0fbea4faff0e023"
+        "ref": "econ-review--v0.5.2",
+        "sha": "6a9f89d698fe4682249fb71986eb6ec8f821b45a"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -37,8 +37,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/hanlulong/econ-slides-skill.git",
-        "ref": "econ-slides--v0.3.1",
-        "sha": "bddba13fe0f8c68c14580020a4cd4bad8caacead"
+        "ref": "econ-slides--v0.5.0",
+        "sha": "d86e7fec78e682fe57b745556da96fbf5a040b6f"
       },
       "policy": {
         "installation": "AVAILABLE",

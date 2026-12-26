@@ -4,6 +4,101 @@ Notable changes to the OpenEcon.ai plugin catalog. Catalog releases are tagged
 `vX.Y.Z`. Each entry lists the plugin release tags that the catalog pins; plugin
 tags use `<plugin>--vX.Y.Z`.
 
+## v0.1.13 - 2026-12-26
+
+Pins:
+
+- `econ-review--v0.5.2` (was `econ-review--v0.5.1`)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.5.0` (unchanged)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The descriptions, the licenses, and the standalone prompts match
+the pinned releases unchanged.
+
+## v0.1.12 - 2026-12-26
+
+Pins:
+
+- `econ-review--v0.5.1` (unchanged)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.5.0` (was `econ-slides--v0.4.1`)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The descriptions, the licenses, and the standalone prompts match
+the pinned releases unchanged.
+
+## v0.1.11 - 2026-12-26
+
+Pins:
+
+- `econ-review--v0.5.1` (was `econ-review--v0.5.0`)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.4.1` (unchanged)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The descriptions, the licenses, and the standalone prompts match
+the pinned releases unchanged.
+
+## v0.1.10 - 2026-12-26
+
+Pins:
+
+- `econ-review--v0.5.0` (was `econ-review--v0.4.0`)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.4.1` (unchanged)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The descriptions, the licenses, and the standalone prompts match
+the pinned releases unchanged.
+
+## v0.1.9 - 2026-12-25
+
+Pins:
+
+- `econ-review--v0.4.0` (was `econ-review--v0.3.3`)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.4.1` (unchanged)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The Econ Review standalone prompt is copied from its 0.4.0 release. The
+descriptions, the licenses, and the other standalone prompts match the pinned
+releases unchanged.
+
+## v0.1.8 - 2026-12-25
+
+Pins:
+
+- `econ-review--v0.3.3` (unchanged)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.4.1` (was `econ-slides--v0.4.0`)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The Econ Slides standalone prompt is copied from its 0.4.1 release
+and now replaces the plugin itself, as the other prompts do. The descriptions,
+the licenses, and the other standalone prompts match the pinned releases
+unchanged. The README says how to call and update the plugins in plain words.
+
+## v0.1.7 - 2026-12-25
+
+Pins:
+
+- `econ-review--v0.3.3` (unchanged)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.4.0` (was `econ-slides--v0.3.1`)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The Econ Slides description and standalone prompt are copied from
+its 0.4.0 release; the other descriptions, the licenses, and the other
+standalone prompts match the pinned releases unchanged.
+
 ## v0.1.6 - 2026-11-07
 
 Pins:

@@ -7,7 +7,7 @@ installs and updates these plugins in Claude Code and Codex:
 | --- | --- | --- |
 | [Econ Review](https://github.com/hanlulong/econ-paper-review-skill) (`econ-review`) | A source-grounded referee report and prioritized revision plan for an economics paper. | [PolyForm Noncommercial 1.0.0](#licenses) |
 | [Econ Write](https://github.com/hanlulong/econ-writing-skill) (`econ-write`) | Write, edit, restructure, and audit economics papers. | MIT |
-| [Econ Slides](https://github.com/hanlulong/econ-slides-skill) (`econ-slides`) | Economics research talks in LaTeX/Beamer: paper-to-talk decks, discussant slides, speaker scripts, and edits to existing Beamer decks. | MIT |
+| [Econ Slides](https://github.com/hanlulong/econ-slides-skill) (`econ-slides`) | Economics research talks in LaTeX/Beamer: turn a paper into a talk, edit one slide or a whole deck, and prepare discussant slides and speaker scripts. | MIT |
 | [MATLAB Plot](https://github.com/hanlulong/matlab-plot-skill) (`matlab-plot-skill`) | Publication-quality MATLAB figures for papers, LaTeX or Overleaf, and Beamer slides, rendered and checked before delivery. Needs a local MATLAB. | MIT |
 
 ## Before you start
@@ -33,7 +33,8 @@ installs and updates these plugins in Claude Code and Codex:
   setup never uploads a manuscript.
 - **Econ Write:** nothing else.
 - **Econ Slides:** a TeX distribution with XeLaTeX (MacTeX, TeX Live, or
-  MiKTeX) and Python 3.10 or newer with PyMuPDF; see its
+  MiKTeX) and Python 3.10 or newer. If the Python package PyMuPDF is missing,
+  the agent offers to install it; see its
   [README](https://github.com/hanlulong/econ-slides-skill#install).
 - **MATLAB Plot:** a local MATLAB R2021a or newer with `matlab` on your
   `PATH` (check with `matlab -batch "disp(version)"`); see its
@@ -123,29 +124,25 @@ The other plugins are ready once the client loads them and the tools under
 
 ### Use the skills
 
-Plugin skills are namespaced by plugin. The skills can also activate from an
-ordinary request, such as "review this paper in quick mode".
-
-| Plugin | Claude Code | Codex (type `$`, or `@` to pick the plugin or skill) |
-| --- | --- | --- |
-| Econ Review | `/econ-review:econ-review`, `/econ-review:econ-review-setup` | `$econ-review:econ-review`, `$econ-review:econ-review-setup` |
-| Econ Write | `/econ-write:econ-write` | `$econ-write:econ-write` |
-| Econ Slides | `/econ-slides:econ-slides` | `$econ-slides:econ-slides` |
-| MATLAB Plot | `/matlab-plot-skill:matlab-plot-skill` | `$matlab-plot-skill:matlab-plot-skill` |
+Ask in your own words, for example "review this paper in quick mode" or "turn
+this paper into a 20-minute talk"; no command is needed. To call a skill by name
+in Claude Code, type `/econ-review`, `/econ-write`, `/econ-slides`, or
+`/matlab-plot-skill`. In Codex, type `$` and pick it from the list. Your client
+may then show the name twice, as in `econ-slides:econ-slides`: it puts the
+plugin's name before the skill's. You never need to type that.
 
 ## Update
 
 These steps update plugin installs. A standalone copy from one of the
 "Install or update" prompts under [Standalone install](#standalone-install)
-updates when you paste that prompt again; for a linked Econ Slides copy, run
-`git pull` in its clone.
+updates when you paste that prompt again.
 
 Run only the lines for the plugins you installed. To add another plugin, use
 the commands under [Install](#install).
 
 Claude Code turns auto-update off by default for third-party marketplaces such
 as this one. To turn it on, run `/plugin`, open the **Marketplaces** tab,
-select **openeconai**, and choose **Enable auto-update**. To update now, select
+select **openeconai**, and turn on auto-update. To update now, select
 **Update marketplace** there instead: it updates every plugin you installed
 from this catalog. Or run these in your terminal:
 
@@ -159,15 +156,11 @@ claude plugin update matlab-plot-skill@openeconai
 
 Restart Claude Code, or run `/reload-plugins`, to load the updates.
 
-Codex, in your terminal (skip the lines for plugins you never installed,
-because `codex plugin add` also installs a plugin you don't have yet):
+Codex, in your terminal (this updates every plugin you installed from this
+catalog):
 
 ```bash
 codex plugin marketplace upgrade openeconai
-codex plugin add econ-review@openeconai
-codex plugin add econ-write@openeconai
-codex plugin add econ-slides@openeconai
-codex plugin add matlab-plot-skill@openeconai
 ```
 
 Then start a new Codex session to load the updates.
@@ -245,26 +238,20 @@ Claude Code, `/reload-plugins` also works).
 
 ## Standalone install
 
-Standalone copies of Econ Review, Econ Write, and MATLAB Plot keep the short
-skill names: `/econ-review`, `/econ-write`, and `/matlab-plot-skill` in Claude
-Code, `$econ-review`, `$econ-write`, and `$matlab-plot-skill` in Codex. A
-linked Econ Slides copy keeps `/econ-slides` in Claude Code.
-
 Paste a prompt into the client you want to set up. Your agent runs the steps
-itself; approve its permission prompts when asked. The Econ Review, Econ
-Write, and MATLAB Plot prompts replace any `econ-review@openeconai`,
-`econ-write@openeconai`, or `matlab-plot-skill@openeconai` plugin in that
-client.
+itself; approve its permission prompts when asked. Each prompt replaces the
+plugin of the same skill in that client.
 
 ### Econ Review
 
 ```text
-Install or update Econ Review as a standalone skill for this client. Read and
-follow the complete instructions at
-https://github.com/hanlulong/econ-paper-review-skill/blob/main/INSTALL.md.
-Handle installation, same-client migration, and verification yourself; keep
-exactly one active copy for this client, do not change the other client, and do
-not ask me to run commands. Report completion or the one genuine blocker.
+Install or update Econ Review as a standalone skill for this client. Clone
+https://github.com/hanlulong/econ-paper-review-skill to a temporary folder, read
+INSTALL.md in that copy from start to finish, and follow its agent installation
+contract. Do not work from a summary of the web page. Handle installation,
+same-client migration, and verification yourself; keep exactly one active copy
+for this client, do not change the other client, and do not ask me to run
+commands. Report completion or the one genuine blocker.
 ```
 
 ### Econ Write
@@ -278,24 +265,22 @@ to run commands. Finish with a concise result.
 
 ### Econ Slides
 
-This prompt does not remove the plugin. Uninstall `econ-slides@openeconai`
-from that client first (`claude plugin uninstall econ-slides@openeconai` or
-`codex plugin remove econ-slides@openeconai`).
-
 ```text
-Help me install the econ-slides skill from
-https://github.com/hanlulong/econ-slides-skill: clone it to a stable location,
-then link its skills/econ-slides folder as an Agent Skill — into
-~/.claude/skills/econ-slides for Claude Code and ~/.agents/skills/econ-slides
-for Codex (whichever of the two I use).
+Install or update the econ-slides skill from
+https://github.com/hanlulong/econ-slides-skill. If the econ-slides@openeconai
+plugin is installed in this client, remove it first. Clone the repo to a stable
+location, or git pull an existing clone, then link its skills/econ-slides folder
+as an Agent Skill — into ~/.claude/skills/econ-slides for Claude Code and
+~/.agents/skills/econ-slides for Codex (whichever of the two I use). Replace an
+econ-slides link that is already there or in the older ~/.codex/skills; if you
+find a copied folder instead, move it out of the skills folder.
 Verify that xelatex is available, that `python3 --version` is 3.10 or newer,
 and that python3 can import pymupdf (PyMuPDF). If xelatex is missing, tell me
 which TeX distribution to install (MacTeX, TeX Live or MiKTeX). If the Python
 version or the PyMuPDF check fails, create ~/.venvs/econ-slides with a Python
 3.10+ and install the repo's requirements.txt there (for example
-`uv venv -p 3.12 ~/.venvs/econ-slides && uv pip install -p ~/.venvs/econ-slides -r requirements.txt`),
-and tell me to run the skill's scripts with that venv's python. Then confirm
-the skill loads.
+`uv venv -p 3.12 ~/.venvs/econ-slides && uv pip install -p ~/.venvs/econ-slides -r requirements.txt`).
+Then confirm the skill loads.
 ```
 
 ### MATLAB Plot
@@ -353,11 +338,11 @@ The [changelog](CHANGELOG.md) lists the pins in every catalog release. To stay
 on one catalog release, add the marketplace at its tag:
 
 ```text
-/plugin marketplace add OpenEconAI/plugins#v0.1.6
+/plugin marketplace add OpenEconAI/plugins#v0.1.13
 ```
 
 ```bash
-codex plugin marketplace add OpenEconAI/plugins --ref v0.1.6
+codex plugin marketplace add OpenEconAI/plugins --ref v0.1.13
 ```
 
 If you already added `openeconai` without a tag, both clients refuse to add it

@@ -20,8 +20,8 @@ EXPECTED_SOURCES = {
         "source": "git-subdir",
         "url": "https://github.com/hanlulong/econ-paper-review-skill.git",
         "path": "econ-review",
-        "ref": "econ-review--v0.3.3",
-        "sha": "f606772b0fd5257883fb4d2ef0fbea4faff0e023",
+        "ref": "econ-review--v0.5.2",
+        "sha": "6a9f89d698fe4682249fb71986eb6ec8f821b45a",
     },
     "econ-write": {
         "source": "url",
@@ -31,8 +31,8 @@ EXPECTED_SOURCES = {
     "econ-slides": {
         "source": "url",
         "url": "https://github.com/hanlulong/econ-slides-skill.git",
-        "ref": "econ-slides--v0.3.1",
-        "sha": "bddba13fe0f8c68c14580020a4cd4bad8caacead",
+        "ref": "econ-slides--v0.5.0",
+        "sha": "d86e7fec78e682fe57b745556da96fbf5a040b6f",
     },
     "matlab-plot-skill": {
         "source": "url",
@@ -41,8 +41,7 @@ EXPECTED_SOURCES = {
         "sha": "723f4473b30400c8c0ba68f76ed82f229ef8d48c",
     },
 }
-# The skills each pinned plugin ships, by plugin. The README's skills table and
-# the published-release checks both read this.
+# The skills each pinned plugin ships, by plugin, for the published-release checks.
 EXPECTED_SKILLS = {
     "econ-review": ["econ-review", "econ-review-setup"],
     "econ-write": ["econ-write"],
@@ -184,10 +183,8 @@ class MarketplaceTests(unittest.TestCase):
         self.assertNotIn("INSTALL.md", install)
         for name in PLUGIN_NAMES:
             with self.subTest(plugin=name):
-                self.assertIn(f"`/{name}:{name}`", install)
-                # Codex mentions a skill as $plugin:skill, as the source READMEs do.
-                self.assertIn(f"`${name}:{name}`", install)
-        self.assertIn("Enable auto-update", markdown_section(readme, "## Update"))
+                self.assertIn(f"`/{name}`", install)
+        self.assertIn("turn on auto-update", markdown_section(readme, "## Update"))
         self.assertIn("**Update marketplace**", markdown_section(readme, "## Update"))
         self.assertIn("outside the sandbox", markdown_section(readme, "### Finish setup"))
         one_method = markdown_section(readme, "## Use one method per client")
@@ -206,15 +203,14 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertIn(folder, one_method)
 
         self.assertIn(
-            "github.com/hanlulong/econ-paper-review-skill/blob/main/INSTALL.md",
+            "github.com/hanlulong/econ-paper-review-skill to a temporary folder, read INSTALL.md",
             standalone,
         )
         self.assertIn("github.com/hanlulong/econ-writing-skill/blob/main/INSTALL.md", standalone)
         self.assertIn("github.com/hanlulong/econ-slides-skill", standalone)
         self.assertIn("github.com/hanlulong/matlab-plot-skill", standalone)
         self.assertIn(
-            "replace any `econ-review@openeconai`, `econ-write@openeconai`, or "
-            "`matlab-plot-skill@openeconai` plugin in that client",
+            "Each prompt replaces the plugin of the same skill in that client",
             standalone,
         )
         self.assertIn("approve its permission prompts", standalone)
@@ -269,17 +265,14 @@ class MarketplaceTests(unittest.TestCase):
     def test_update_runs_only_the_lines_for_installed_plugins(self) -> None:
         readme = README.read_text(encoding="utf-8")
         update = markdown_section(readme, "## Update")
-        # `claude plugin update` fails for a plugin that is not installed, and
-        # `codex plugin add` installs it, so both blocks need this warning.
+        # `claude plugin update` fails for a plugin that is not installed. The
+        # Codex command updates only the plugins that are.
         first_block = update.index("```")
         self.assertLess(
             update.index("Run only the lines for the plugins you installed."), first_block
         )
-        self.assertIn("skip the lines for plugins you never installed", update)
-        self.assertLess(
-            update.index("skip the lines for plugins you never installed"),
-            update.index("codex plugin marketplace upgrade openeconai"),
-        )
+        self.assertIn("codex plugin marketplace upgrade openeconai", update)
+        self.assertNotIn("codex plugin add", update)
         self.assertIn("including an automatic update", update)
 
     def test_uninstall_removes_econ_review_support_data_before_the_plugin(self) -> None:
@@ -364,14 +357,10 @@ class MarketplaceTests(unittest.TestCase):
         # Re-adding an unpinned catalog at a tag fails until it is removed.
         self.assertIn("remove it first", versions)
 
-    def test_skills_table_lists_every_skill(self) -> None:
+    def test_skills_are_called_by_their_short_names(self) -> None:
         self.assertEqual(set(EXPECTED_SKILLS), set(PLUGIN_NAMES))
         section = markdown_section(README.read_text(encoding="utf-8"), "### Use the skills")
-        expected = {
-            f"{plugin}:{skill}" for plugin, skills in EXPECTED_SKILLS.items() for skill in skills
-        }
-        self.assertEqual(set(re.findall(r"`/([a-z0-9-]+:[a-z0-9-]+)`", section)), expected)
-        self.assertEqual(set(re.findall(r"`\$([a-z0-9-]+:[a-z0-9-]+)`", section)), expected)
+        self.assertEqual(set(re.findall(r"`/([a-z0-9:-]+)`", section)), set(PLUGIN_NAMES))
 
     def test_problem_reports_go_to_each_plugin_repository(self) -> None:
         readme = README.read_text(encoding="utf-8")
