@@ -37,8 +37,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/hanlulong/econ-slides-skill.git",
-        "ref": "econ-slides--v0.4.1",
-        "sha": "ac16e354fe85618df3a42e1151680f7d28e97a05"
+        "ref": "econ-slides--v0.5.0",
+        "sha": "d86e7fec78e682fe57b745556da96fbf5a040b6f"
       },
       "policy": {
         "installation": "AVAILABLE",
