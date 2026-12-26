@@ -7,7 +7,7 @@ installs and updates these plugins in Claude Code and Codex:
 | --- | --- | --- |
 | [Econ Review](https://github.com/hanlulong/econ-paper-review-skill) (`econ-review`) | A source-grounded referee report and prioritized revision plan for an economics paper. | [PolyForm Noncommercial 1.0.0](#licenses) |
 | [Econ Write](https://github.com/hanlulong/econ-writing-skill) (`econ-write`) | Write, edit, restructure, and audit economics papers. | MIT |
-| [Econ Slides](https://github.com/hanlulong/econ-slides-skill) (`econ-slides`) | Economics research talks in LaTeX/Beamer: paper-to-talk decks, discussant slides, speaker scripts, and edits to existing Beamer decks. | MIT |
+| [Econ Slides](https://github.com/hanlulong/econ-slides-skill) (`econ-slides`) | Economics research talks in LaTeX/Beamer: turn a paper into a talk, edit one slide or a whole deck, and prepare discussant slides and speaker scripts. | MIT |
 | [MATLAB Plot](https://github.com/hanlulong/matlab-plot-skill) (`matlab-plot-skill`) | Publication-quality MATLAB figures for papers, LaTeX or Overleaf, and Beamer slides, rendered and checked before delivery. Needs a local MATLAB. | MIT |
 
 ## Before you start
@@ -287,7 +287,8 @@ Help me install the econ-slides skill from
 https://github.com/hanlulong/econ-slides-skill: clone it to a stable location,
 then link its skills/econ-slides folder as an Agent Skill — into
 ~/.claude/skills/econ-slides for Claude Code and ~/.agents/skills/econ-slides
-for Codex (whichever of the two I use).
+for Codex (whichever of the two I use). If an econ-slides link is already there,
+replace it.
 Verify that xelatex is available, that `python3 --version` is 3.10 or newer,
 and that python3 can import pymupdf (PyMuPDF). If xelatex is missing, tell me
 which TeX distribution to install (MacTeX, TeX Live or MiKTeX). If the Python
@@ -353,11 +354,11 @@ The [changelog](CHANGELOG.md) lists the pins in every catalog release. To stay
 on one catalog release, add the marketplace at its tag:
 
 ```text
-/plugin marketplace add OpenEconAI/plugins#v0.1.6
+/plugin marketplace add OpenEconAI/plugins#v0.1.7
 ```
 
 ```bash
-codex plugin marketplace add OpenEconAI/plugins --ref v0.1.6
+codex plugin marketplace add OpenEconAI/plugins --ref v0.1.7
 ```
 
 If you already added `openeconai` without a tag, both clients refuse to add it
