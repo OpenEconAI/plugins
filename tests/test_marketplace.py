@@ -31,8 +31,8 @@ EXPECTED_SOURCES = {
     "econ-slides": {
         "source": "url",
         "url": "https://github.com/hanlulong/econ-slides-skill.git",
-        "ref": "econ-slides--v0.4.0",
-        "sha": "bb21dffda0f40070816085872438cbcf2f00a96d",
+        "ref": "econ-slides--v0.4.1",
+        "sha": "ac16e354fe85618df3a42e1151680f7d28e97a05",
     },
     "matlab-plot-skill": {
         "source": "url",
@@ -210,8 +210,7 @@ class MarketplaceTests(unittest.TestCase):
         self.assertIn("github.com/hanlulong/econ-slides-skill", standalone)
         self.assertIn("github.com/hanlulong/matlab-plot-skill", standalone)
         self.assertIn(
-            "replace any `econ-review@openeconai`, `econ-write@openeconai`, or "
-            "`matlab-plot-skill@openeconai` plugin in that client",
+            "Each prompt replaces the plugin of the same skill in that client",
             standalone,
         )
         self.assertIn("approve its permission prompts", standalone)
