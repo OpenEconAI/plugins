@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "openeconai",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "Official OpenEcon.ai tools for economics research, writing, review, presentations, and figures.",
   "owner": {
     "name": "OpenEcon.ai",
@@ -63,8 +63,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/hanlulong/econ-slides-skill.git",
-        "ref": "econ-slides--v0.5.0",
-        "sha": "d86e7fec78e682fe57b745556da96fbf5a040b6f"
+        "ref": "econ-slides--v0.5.1",
+        "sha": "d3536ab9d8ade8859ba8623a41e2b50be88bd5d4"
       },
       "author": {
         "name": "Lu Han",

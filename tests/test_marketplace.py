@@ -31,8 +31,8 @@ EXPECTED_SOURCES = {
     "econ-slides": {
         "source": "url",
         "url": "https://github.com/hanlulong/econ-slides-skill.git",
-        "ref": "econ-slides--v0.5.0",
-        "sha": "d86e7fec78e682fe57b745556da96fbf5a040b6f",
+        "ref": "econ-slides--v0.5.1",
+        "sha": "d3536ab9d8ade8859ba8623a41e2b50be88bd5d4",
     },
     "matlab-plot-skill": {
         "source": "url",

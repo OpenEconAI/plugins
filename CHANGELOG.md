@@ -4,6 +4,19 @@ Notable changes to the OpenEcon.ai plugin catalog. Catalog releases are tagged
 `vX.Y.Z`. Each entry lists the plugin release tags that the catalog pins; plugin
 tags use `<plugin>--vX.Y.Z`.
 
+## v0.1.14 - 2026-12-26
+
+Pins:
+
+- `econ-review--v0.5.2` (unchanged)
+- `econ-write--v0.1.2` (unchanged)
+- `econ-slides--v0.5.1` (was `econ-slides--v0.5.0`)
+- `matlab-plot-skill--v0.2.2` (unchanged)
+
+The new pin has the full commit its tag points to as its `sha`, in both
+manifests. The descriptions, the licenses, and the standalone prompts match
+the pinned releases unchanged.
+
 ## v0.1.13 - 2026-12-26
 
 Pins:
